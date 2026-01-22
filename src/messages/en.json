@@ -1,0 +1,62 @@
+{
+  "nav": {
+    "brand": "Safaryar",
+    "tagline": "Flights • Bus • Hotels",
+    "services": "Services",
+    "how": "How it works",
+    "demo": "Demo",
+    "about": "About",
+    "download": "Download",
+    "playStoreUrl": "https://play.google.com/store/apps/details?id=YOUR_APP_ID"
+  },
+  "footer": {
+    "brand": "Safaryar",
+    "text": "Flights, bus and hotels search & booking for Afghanistan.",
+    "rights": "All rights reserved."
+  },
+  "home": {
+    "badge": "Now available on Google Play",
+    "title": "Book flights, bus trips, and hotels in Afghanistan",
+    "subtitle": "A fast and simple travel booking app designed for people in Afghanistan.",
+    "ctaPrimary": "Download the app",
+    "ctaSecondary": "See how it works",
+    "playStoreUrl": "https://play.google.com/store/apps/details?id=com.quickprime.safaryar",
+
+    "servicesTitle": "Services",
+    "servicesSubtitle": "Everything you need in one place.",
+    "svcFlightsTitle": "Flights",
+    "svcFlightsText": "Search and compare flights easily.",
+    "svcBusTitle": "Bus",
+    "svcBusText": "Find bus routes and schedules.",
+    "svcHotelsTitle": "Hotels",
+    "svcHotelsText": "Browse and book hotels.",
+
+    "howTitle": "How it works",
+    "howSubtitle": "Three simple steps to complete your booking.",
+    "how1Title": "Search",
+    "how1Text": "Choose Flights, Bus, or Hotels and enter your trip details.",
+    "how2Title": "Compare",
+    "how2Text": "Review available options and pick what fits your needs.",
+    "how3Title": "Book",
+    "how3Text": "Confirm and complete your booking from your phone.",
+
+    "demoTitle": "Short demo",
+    "demoSubtitle": "Add a 30–60 second walkthrough video or screenshots.",
+    "demoPlaceholder": "Demo video placeholder (replace with YouTube embed later)",
+
+    "aboutTitle": "About",
+    "aboutText": "Safaryar is a travel booking app designed to make trip planning simple and reliable. We help you search and book international flights, and we also provide bus tickets and hotel bookings across Afghanistan—all in one place. With easy booking, clear options, and helpful support, Safaryar makes it easier to travel with confidence, whether you’re going abroad or moving between cities in Afghanistan.",
+
+    "downloadTitle": "Download the app",
+    "downloadSubtitle": "Install from Google Play and start searching and booking today.",
+    "downloadCta": "Open Google Play",
+    "previewTitle": "Safaryar",
+    "previewSubtitle": "Flights • Bus • Hotels",
+    "kpi1Title": "Fast search",
+    "kpi1Text": "Find options in seconds",
+    "kpi2Title": "Easy booking",
+    "kpi2Text": "Simple guided steps",
+    "kpi3Title": "Local support",
+    "kpi3Text": "Help when you need it"
+  }
+}
