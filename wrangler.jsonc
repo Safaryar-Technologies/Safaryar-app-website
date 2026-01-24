@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developers.cloudflare.com/wrangler/schema.json",
+  "name": "qpl-website",
+  "compatibility_date": "2026-01-24",
+
+  // Cloudflare Pages (Wrangler) needs to know where your built static site lives.
+  // Next.js static export outputs to /out
+  "pages_build_output_dir": "out",
+}
