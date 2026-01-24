@@ -1,20 +1,27 @@
 import Container from "@/components/Container";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import type { AppLocale } from "@/i18n/locales";
+import { notFound } from "next/navigation";
 import ServicesCarousel from "@/components/ServicesCarousel";
+
+import { locales, type AppLocale } from "@/i18n/locales";
+
+function isAppLocale(locale: string): locale is AppLocale {
+  return (locales as readonly string[]).includes(locale);
+}
 
 export default async function HomePage({
   params,
 }: {
-  params: Promise<{ locale: AppLocale }>;
+  params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
 
-  // ✅ Works regardless of next-intl version
-  const t = await getTranslations({ locale, namespace: "home" });
+  if (!isAppLocale(locale)) {
+    notFound();
+  }
 
-  // ✅ Play Store URL comes from translations (add "playStoreUrl" to en/fa/ps home)
+  const t = await getTranslations({ locale, namespace: "home" });
   const playStoreUrl = t("playStoreUrl");
 
   return (
@@ -49,7 +56,6 @@ export default async function HomePage({
               </p>
 
               <div className="flex flex-col gap-3 sm:flex-row">
-                {/* ✅ Download now opens Play Store */}
                 <a
                   href={playStoreUrl}
                   target="_blank"
@@ -134,7 +140,6 @@ export default async function HomePage({
             ))}
           </div>
 
-          {/* NEW: Services images carousel */}
           <ServicesCarousel />
         </Container>
       </section>
@@ -185,7 +190,6 @@ export default async function HomePage({
                   {s.text}
                 </div>
 
-                {/* Screenshot */}
                 <div className="mt-5 overflow-hidden rounded-2xl border border-app bg-app">
                   <div className="relative aspect-[9/16] w-full">
                     <Image
@@ -206,30 +210,10 @@ export default async function HomePage({
       {/* ABOUT */}
       <section id="about" className="border-b border-app">
         <Container className="py-12 md:py-16">
-          <div className="grid gap-8 md:grid-cols-[auto,1fr] md:items-center">
-            {/* Logo */}
-            <div className="mx-auto md:mx-0">
-              <div className="flex h-28 w-28 items-center justify-center rounded-2xl border border-app bg-card shadow-sm">
-                <Image
-                  src="/brand/icon.png"
-                  alt="Quick Prime Logistics Logo"
-                  width={80}
-                  height={80}
-                  className="rounded-xl"
-                />
-              </div>
-            </div>
-
-            {/* Text */}
-            <div>
-              <h2 className="text-2xl font-extrabold md:text-3xl">
-                {t("aboutTitle")}
-              </h2>
-              <p className="mt-3 max-w-3xl text-muted leading-relaxed">
-                {t("aboutText")}
-              </p>
-            </div>
-          </div>
+          <h2 className="text-2xl font-extrabold md:text-3xl">
+            {t("aboutTitle")}
+          </h2>
+          <p className="mt-3 max-w-3xl text-muted">{t("aboutText")}</p>
         </Container>
       </section>
 
@@ -242,7 +226,6 @@ export default async function HomePage({
             </h2>
             <p className="mt-3 max-w-2xl text-muted">{t("downloadSubtitle")}</p>
 
-            {/* ✅ Download button opens Play Store */}
             <a
               href={playStoreUrl}
               target="_blank"
