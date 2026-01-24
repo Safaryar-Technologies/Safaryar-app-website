@@ -1,9 +1,18 @@
 {
   "$schema": "https://developers.cloudflare.com/wrangler/schema.json",
+
+  // IMPORTANT: This becomes your Worker name.
+  // You can change it, but it must be unique in your account.
   "name": "qpl-website",
+
   "compatibility_date": "2026-01-24",
 
-  // Cloudflare Pages (Wrangler) needs to know where your built static site lives.
-  // Next.js static export outputs to /out
-  "pages_build_output_dir": "out",
+  // Your Worker entry
+  "main": "src/worker.ts",
+
+  // ✅ This tells Wrangler to upload your static site build output
+  "assets": {
+    "directory": "out",
+    "binding": "ASSETS",
+  },
 }
